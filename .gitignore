@@ -166,3 +166,16 @@ result_anomaly_detection.txt
 scripts/augmentation/
 run_anylearn.py
 environment.txt
+
+
+temp/
+/models/temp/
+/scripts/long_term_forecast/temp/
+
+# Local workspace / research outputs
+.codex
+dataset
+results
+analysis/__pycache__/
+analysis/*_results/
+analysis/temp/
