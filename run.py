@@ -80,8 +80,24 @@ if __name__ == '__main__':
     parser.add_argument('--seg_len', type=int, default=96,
                         help='the length of segmen-wise iteration of SegRNN')
 
+    # TEN_try
+    parser.add_argument('--head_type', type=str, default='distance_weighted',
+                        help='prediction head type for TEN_try: distance_weighted or moe')
+    parser.add_argument('--n_experts', type=int, default=4,
+                        help='number of experts for MoE head in TEN_try')
+
+    # DConv
+    parser.add_argument('--operator_id', type=int, default=0,
+                        help='DConv: operator id (0~35), selects conv config from OPERATOR_TABLE')
+    parser.add_argument('--operator_ids', type=str, default='',
+                        help='DConv_Mix: comma-separated operator ids for each layer, e.g. "33,24,15,6,33,24,15"')
+    parser.add_argument('--dconv_variant', type=str, default='channel_mix',
+                        help='DConv_var variant: channel_mix, embed, diff_path, multi_scale, channel_mix_embed')
+    parser.add_argument('--v5_variant', type=str, default='a',
+                        help='DConv_v5 variant: a(dual_domain), b(global_conv), c(hier_patch), d(sparse_graph)')
+
     # optimization
-    parser.add_argument('--num_workers', type=int, default=10, help='data loader num workers')
+    parser.add_argument('--num_workers', type=int, default=4, help='data loader num workers')
     parser.add_argument('--itr', type=int, default=1, help='experiments times')
     parser.add_argument('--train_epochs', type=int, default=10, help='train epochs')
     parser.add_argument('--batch_size', type=int, default=32, help='batch size of train input data')
