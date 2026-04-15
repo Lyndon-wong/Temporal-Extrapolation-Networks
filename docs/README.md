@@ -18,6 +18,7 @@
 docs/
 ├── README.md
 ├── guides/
+├── model/
 ├── research/
 │   ├── README.md
 │   ├── decision-log/
@@ -37,14 +38,16 @@ docs/
 
 ## 放置规则
 
+- `docs/model/<ModelFamily>/<Version>.md`
+  默认主记录入口。一个模型版本对应一篇文档，统一记录改进、实验结果、分析结果和后续方向。
 - `docs/research/model-improvements/<ModelFamily>/`
-  记录单次模型改动、结构尝试、设计假设、改进方向。
+  保留为补充设计草案区，只有在需要提前展开详细设计时再使用。
 - `docs/research/model-development/<ModelFamily>/`
   记录单条模型路线的阶段性总结、演化历史、版本归纳。
 - `docs/research/model-development/comparative/`
   记录跨模型路线的对照总结与联合回顾。
 - `docs/research/experiment-reports/<ModelFamily>/`
-  记录单模型家族下的实验结果、成组对比、消融与阶段性总结。
+  保留为大型对比、消融与阶段性汇总区，不再作为每个版本的默认落点。
 - `docs/research/dataset-analysis/`
   记录数据集特征、分布漂移、可预测性、失效原因等分析。
 - `docs/research/decision-log/`
@@ -56,22 +59,31 @@ docs/
 
 ## 推荐工作流
 
-1. 先在 `docs/research/model-improvements/<ModelFamily>/` 记录改动动机和假设。
-2. 训练或对比完成后，在 `docs/research/experiment-reports/<ModelFamily>/` 记录结果。
-3. 如果发现更普遍的问题，再整理为 `dataset-analysis/`、`model-development/<ModelFamily>/` 或 `model-development/comparative/` 文档。
+1. 先创建 `docs/model/<ModelFamily>/<Version>.md`，写清改动动机和假设。
+2. 训练或对比完成后，直接把实验结果、分析结果和下一步结论回写到同一篇版本文档。
+3. 如果需要更普遍的问题分析，再整理为 `dataset-analysis/`、`model-development/<ModelFamily>/` 或 `model-development/comparative/` 文档。
 4. 如果结论会影响后续一段时间的路线选择，再补一条 `decision-log/`。
+
+如果需要由 agent 按固定闭环持续推进模型优化，优先参考：
+
+- [`BENCHMARK_DRIVEN_ITERATION_SOP.md`](../BENCHMARK_DRIVEN_ITERATION_SOP.md)
+- [`docs/guides/model_version_doc_requirements.md`](./guides/model_version_doc_requirements.md)
+- [`docs/guides/training_and_benchmark_execution.md`](./guides/training_and_benchmark_execution.md)
 
 ## 命名建议
 
-- 阶段性记录优先带日期：
-  `YYYY-MM-DD_topic.md`
-- 单模型改进记录建议带模型名：
-  `YYYY-MM-DD_DConv_v8b_dual_domain_note.md`
-- 实验报告建议体现对象和主题：
-  `YYYY-MM-DD_ECL_ablation_report.md`
+- 版本主文档优先使用：
+  `docs/model/<ModelFamily>/<Version>.md`
+- 推荐版本文件名：
+  `DConv_v9.md`
+- 如果希望带日期，可使用：
+  `YYYY-MM-DD_DConv_v9.md`
+- 只有在补充分析或大型汇总时，才继续使用 `research/` 下的主题化命名
 
 当前已经按模型家族预留了目录，例如：
 
+- `docs/model/CCEN/`
+- `docs/model/DConv/`
 - `docs/research/model-improvements/CCEN/`
 - `docs/research/model-improvements/DConv/`
 - `docs/research/experiment-reports/DConv/`
@@ -80,6 +92,7 @@ docs/
 ## 入口索引
 
 - 研究文档说明见 [`docs/research/README.md`](./research/README.md)
+- 版本文档入口见 [`docs/model/README.md`](./model/README.md)
 - 模板说明见 [`docs/templates/README.md`](./templates/README.md)
 
 ## 当前已归档文档
@@ -96,3 +109,9 @@ docs/
   [`docs/research/dataset-analysis/ECL_dataset_analysis_report.md`](./research/dataset-analysis/ECL_dataset_analysis_report.md)
 - 指标规范
   [`docs/guides/model_metrics_guideline.md`](./guides/model_metrics_guideline.md)
+- 版本文档要求
+  [`docs/guides/model_version_doc_requirements.md`](./guides/model_version_doc_requirements.md)
+- 训练与 benchmark 执行规范
+  [`docs/guides/training_and_benchmark_execution.md`](./guides/training_and_benchmark_execution.md)
+- 迭代流程规范
+  [`BENCHMARK_DRIVEN_ITERATION_SOP.md`](../BENCHMARK_DRIVEN_ITERATION_SOP.md)

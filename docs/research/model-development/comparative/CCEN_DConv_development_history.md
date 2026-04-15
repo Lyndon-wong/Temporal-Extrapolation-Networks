@@ -6,7 +6,7 @@
 - `docs/research/experiment-reports/DConv/DConv_experiment_report.md`
 - `docs/research/experiment-reports/DConv/depth_comparison.md`
 - `docs/research/experiment-reports/DConv/DConv_v8b_report.md`
-- `models/temp/CCEN*.py` 与 `models/temp/DConv*.py` 顶部设计说明
+- `models/temp/CCEN/CCEN*.py` 与 `models/temp/DConv/DConv*.py` 顶部设计说明
 
 说明：
 
@@ -28,7 +28,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 代表文件：
 
-- `models/temp/CCEN.py`
+- `models/temp/CCEN/CCEN.py`
 
 核心思路：
 
@@ -56,7 +56,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 代表文件：
 
-- `models/temp/CCEN_CI.py`
+- `models/temp/CCEN/CCEN_CI.py`
 
 核心思路：
 
@@ -83,7 +83,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 代表文件：
 
-- `models/temp/CCEN_CI_v2a.py`
+- `models/temp/CCEN/CCEN_CI_v2a.py`
 
 设计意图：
 
@@ -103,7 +103,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 代表文件：
 
-- `models/temp/CCEN_CI_v2b.py`
+- `models/temp/CCEN/CCEN_CI_v2b.py`
 
 设计意图：
 
@@ -123,7 +123,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 代表文件：
 
-- `models/temp/CCEN_CI_v2c.py`
+- `models/temp/CCEN/CCEN_CI_v2c.py`
 
 设计意图：
 
@@ -150,28 +150,28 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 #### v3a：轻量频域压缩
 
-- 文件：`models/temp/CCEN_CI_v3a.py`
+- 文件：`models/temp/CCEN/CCEN_CI_v3a.py`
 - 改动：4 层、共享频域权重、扩展比从 2 降到 1、删除前置频率增强
 - 结果：`0.1732 / 0.2570`
 - 结论：压缩过度，性能明显退化
 
 #### v3b：分组卷积 + 通道混洗
 
-- 文件：`models/temp/CCEN_CI_v3b.py`
+- 文件：`models/temp/CCEN/CCEN_CI_v3b.py`
 - 改动：分组卷积替代全通道 DWConv，引入 channel shuffle 和 SE 门控
 - 结果：`0.1599 / 0.2470`
 - 结论：是 `v3` 系列中最成功的轻量化方案，性能接近 `v2a/v2c`
 
 #### v3c：稀疏频域 TopK
 
-- 文件：`models/temp/CCEN_CI_v3c.py`
+- 文件：`models/temp/CCEN/CCEN_CI_v3c.py`
 - 改动：频域仅保留 TopK 显著分量，减少频域计算
 - 结果：`0.1623 / 0.2482`
 - 结论：有一定效果，但不如完整频域交替
 
 #### v3d：纯 ConvNeXt 瘦身版
 
-- 文件：`models/temp/CCEN_CI_v3d.py`
+- 文件：`models/temp/CCEN/CCEN_CI_v3d.py`
 - 改动：完全去掉频域分支，保留前置频率增强，主体改为 5 层纯 ConvNeXt
 - 结果：`0.1619 / 0.2481`
 - 结论：说明频域分支并非绝对必需，但完全删掉后会损失一部分上限
@@ -212,7 +212,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 代表文件与报告：
 
-- `models/temp/DConv.py`
+- `models/temp/DConv/DConv.py`
 - `docs/research/experiment-reports/DConv/DConv_experiment_report.md`
 - `docs/research/experiment-reports/DConv/depth_comparison.md`
 
@@ -296,7 +296,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 #### v2：多尺度通道混合 + 门控残差
 
-- 文件：`models/temp/DConv_v2.py`
+- 文件：`models/temp/DConv/DConv_v2.py`
 - 目标：将算子搜索阶段的经验结构化
 - 核心：多尺度并行卷积、通道混合、门控残差、渐进感受野
 - 结果：`ECL 96->96 = 0.1769 / 0.2793`
@@ -308,7 +308,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 #### v3：轻量共享编码器 + 低维卷积
 
-- 文件：`models/temp/DConv_v3.py`
+- 文件：`models/temp/DConv/DConv_v3.py`
 - 改动：共享编码器、自适应多尺度融合、渐进通道降维、频率感知偏置
 - 结果：`0.1662 / 0.2662`
 
@@ -319,7 +319,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 #### v4：渐进多尺度 + 频率增强 + 渐进时间映射
 
-- 文件：`models/temp/DConv_v4.py`
+- 文件：`models/temp/DConv/DConv_v4.py`
 - 改动：
   - 浅层小感受野、深层大感受野
   - FFT 频率增强
@@ -339,7 +339,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 #### v5：围绕 v4 瓶颈的四路分叉
 
-- 文件：`models/temp/DConv_v5.py`
+- 文件：`models/temp/DConv/DConv_v5.py`
 - 目标：针对 v4 的三个瓶颈做激进创新
   - DWConv 缺少跨通道交互
   - 纯时域感受野存在上限
@@ -361,7 +361,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 #### v6：CI 主干重构
 
-- 文件：`models/temp/DConv_v6.py`
+- 文件：`models/temp/DConv/DConv_v6.py`
 - 改动：引入 `Channel-Independent` 处理，将每个通道独立建模再共享参数
 - 结果：`0.1691 / 0.2711`
 
@@ -372,7 +372,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 #### v6a：每层轻量频率增强 + 输出端通道注意力
 
-- 文件：`models/temp/DConv_v6a.py`
+- 文件：`models/temp/DConv/DConv_v6a.py`
 - 结果：`0.1617 / 0.2456`
 
 结论：
@@ -382,7 +382,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 #### v6b：逐通道逐时步融合
 
-- 文件：`models/temp/DConv_v6b.py`
+- 文件：`models/temp/DConv/DConv_v6b.py`
 - 改动：把 Seasonal/Trend 的全局融合改为逐通道逐时步门控融合
 - 结果：`0.1610 / 0.2464`
 
@@ -393,7 +393,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 #### v6c：稀疏跳跃连接
 
-- 文件：`models/temp/DConv_v6c.py`
+- 文件：`models/temp/DConv/DConv_v6c.py`
 - 结果：`0.1616 / 0.2464`
 
 结论：
@@ -402,7 +402,7 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 #### v6d：多分辨率 Patch + 通道分组
 
-- 文件：`models/temp/DConv_v6d.py`
+- 文件：`models/temp/DConv/DConv_v6d.py`
 - 结果：`0.1687 / 0.2688`
 
 结论：
@@ -451,10 +451,10 @@ CCEN 这条线的核心目标，是从“因果卷积外推”出发，逐步吸
 
 代表文件：
 
-- `models/temp/DConv_v9a.py`
-- `models/temp/DConv_v9b.py`
-- `models/temp/DConv_v9c.py`
-- `models/temp/DConv_v9d.py`
+- `models/temp/DConv/DConv_v9a.py`
+- `models/temp/DConv/DConv_v9b.py`
+- `models/temp/DConv/DConv_v9c.py`
+- `models/temp/DConv/DConv_v9d.py`
 
 这条线的目的不是继续冲榜，而是回答一个问题：
 

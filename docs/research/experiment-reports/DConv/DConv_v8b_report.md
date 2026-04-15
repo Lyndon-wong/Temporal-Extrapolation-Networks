@@ -6,7 +6,7 @@
 
 | 属性 | 值 |
 |---|---|
-| 源文件 | [DConv_v8b.py](../../../models/temp/DConv_v8b.py) |
+| 源文件 | [DConv_v8b.py](../../../models/temp/DConv/DConv_v8b.py) |
 | 参数量 | ~465K |
 | 基础架构 | V6b (CI主干 + 序列分解 + 逐通道逐时步融合) |
 | 核心创新 | 时域/频域交替Block |
